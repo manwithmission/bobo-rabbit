@@ -1,0 +1,41 @@
+{
+  "manifest_version": 3,
+  "name": "BoBo_Rabbit",
+  "version": "1.0.0",
+  "description": "bobo-rabbit是一个浏览器桌面宠物，可以满足与你对话，满足你的常用需求",
+  "icons": {
+    "16": "icons/rabbit_icon16.png",
+    "32": "icons/rabbit_icon32.png",
+    "48": "icons/rabbit_icon48.png",
+    "128": "icons/rabbit_icon128.png"
+  },
+  "action": {
+    "default_popup": "src/popup/index.html",
+    "default_title": "BoBo Rabbit",
+    "default_icon": {
+      "16": "icons/rabbit_icon16.png",
+      "32": "icons/rabbit_icon32.png",
+      "48": "icons/rabbit_icon48.png",
+      "128": "icons/rabbit_icon128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["src/content/index.ts"],
+      "run_at": "document_end"
+    }
+  ],
+  "background": {
+    "service_worker": "src/background/index.ts",
+    "type": "module"
+  },
+  "permissions": ["storage", "tabs", "activeTab"],
+  "host_permissions": ["<all_urls>"],
+  "web_accessible_resources": [
+    {
+      "resources": ["assets/*", "icons/*"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}
